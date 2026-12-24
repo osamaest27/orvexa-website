@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="anim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خدمات SaaS | أورفيكسا</title>
+<meta name="description" content="أدوات بسيطة. عمل أذكى كل يوم. اكتشف حلول SaaS المصممة لتنظيم أعمالك وزيادة مبيعاتك وتوفير وقتك.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230D0830'/%3E%3Cpath d='M28 18a10 10 0 1 1-10-10' fill='none' stroke='%236F78FF' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='25.5' cy='10.5' r='3' fill='%236F78FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+:root {
+  --u: calc(100vw / 1440);
+  --ink: #f4f2ff;
+  --ink-2: #b8b5c9;
+  --ink-3: #85829c;
+  --peri: #6f78ff;
+  --peri-2: #8d94ff;
+  --lilac: #b19cff;
+  --navy: #0d0830;
+  --surface: #160c40;
+  --deep: #0b0626;
+  --success: #5ee6a8;
+  --warning: #ffd27a;
+  --danger: #ff8fb1;
+  --line: rgba(196, 178, 255, .15);
+  --glass-hi: linear-gradient(160deg, rgba(120, 100, 255, .22), rgba(70, 50, 170, .15));
+  --sans: "Readex Pro", system-ui, sans-serif;
+  --mono: "Readex Pro", system-ui, sans-serif;
+}
+
+@media (max-width: 820px) {
+  :root { --u: calc(100vw / 390); }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html, body { background: var(--navy); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: transparent; cursor: pointer; }
+html.anim [data-in] { opacity: 0; }
+
+/* Fixed Scene Stack */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-day {
+  background: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261104_151305_25ef1f45-0886-491c-a7a8-81e296402d5a.png&w=2400&q=85") center / cover no-repeat;
+  will-change: opacity, transform;
+}
+.pondvid, #pondfx { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.pondvid { object-fit: cover; }
+.pondvid.show, #pondfx.show { opacity: 1; }
+#pondfx { display: block; }
+.scene-violet { background: linear-gradient(180deg, #160c40 0%, #0f0832 50%, #0b0626 100%); opacity: 0; }
+.scene-night {
+  background: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261104_151304_3b7ab857-b4c2-4f5a-8d7f-e1ec429185a5.png&w=2400&q=85") center / cover no-repeat;
+  opacity: 0;
+}
+.scene-night::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(13, 8, 40, .15) 0%, transparent 30%, rgba(13, 8, 40, .6) 58%, rgba(11, 6, 34, .94) 100%);
+}
+#koifx { display: block; }
+main { position: relative; z-index: 1; }
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: calc(24 * var(--u));
+  left: calc(36 * var(--u));
+  right: calc(36 * var(--u));
+  height: calc(52 * var(--u));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(16 * var(--u));
+}
+.logo { display: inline-flex; align-items: center; gap: calc(12 * var(--u)); font-weight: 700; font-size: calc(22 * var(--u)); letter-spacing: 0; }
+.logo-mark { width: calc(32 * var(--u)); height: calc(32 * var(--u)); flex-shrink: 0; display: block; }
+.nav-menu {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: calc(4 * var(--u));
+  padding: calc(5 * var(--u)); border-radius: calc(12 * var(--u));
+  background: rgba(120, 124, 220, .28); border: 1px solid rgba(200, 200, 255, .22);
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  transition: background .3s;
+}
+.nav.scrolled .nav-menu { background: rgba(14, 16, 60, .55); }
+.nav-item {
+  display: inline-flex; align-items: center; gap: calc(7 * var(--u));
+  padding: calc(10 * var(--u)) calc(14 * var(--u)); border-radius: calc(8 * var(--u));
+  font-weight: 500; white-space: nowrap; transition: background .25s;
+}
+.nav-item:hover { background: rgba(255, 255, 255, .12); }
+.nav-right { display: flex; align-items: center; gap: calc(10 * var(--u)); }
+.nav-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: calc(46 * var(--u)); padding: 0 calc(17 * var(--u)); border-radius: calc(10 * var(--u));
+  font-weight: 500; white-space: nowrap; transition: transform .25s, background .25s;
+}
+.nav-pill:hover { transform: translateY(-1px); }
+.nav-pill.glass {
+  background: rgba(120, 124, 200, .42); border: 1px solid rgba(210, 210, 255, .2);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.nav-pill.dark { background: #141a4d; border: 1px solid rgba(160, 160, 255, .18); }
+.nav-pill.dark:hover { background: #1c2363; }
+
+/* Shared */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: calc(8 * var(--u));
+  height: calc(49 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(11 * var(--u));
+  font-size: calc(16 * var(--u)); font-weight: 600; white-space: nowrap;
+  transition: transform .25s, box-shadow .3s, background .3s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.fill { background: var(--peri); box-shadow: 0 calc(8 * var(--u)) calc(26 * var(--u)) rgba(90, 96, 255, .35); color: var(--navy); }
+.btn.fill:hover { background: var(--peri-2); box-shadow: 0 calc(10 * var(--u)) calc(34 * var(--u)) rgba(110, 116, 255, .5); }
+.btn.ghost { border: 1px solid rgba(230, 226, 255, .42); background: rgba(255, 255, 255, .04); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.btn.sm { height: calc(40 * var(--u)); padding: 0 calc(14 * var(--u)); font-size: calc(14 * var(--u)); border-radius: calc(9 * var(--u)); }
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(110, 90, 240, .14), rgba(60, 40, 150, .08));
+  border: 1px solid rgba(205, 190, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(8, 3, 30, .28);
+  backdrop-filter: blur(22px) saturate(1.35); -webkit-backdrop-filter: blur(22px) saturate(1.35);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: calc(8 * var(--u));
+  padding: calc(8 * var(--u)) calc(14 * var(--u)); border-radius: calc(10 * var(--u));
+  font-size: calc(13 * var(--u)); font-weight: 600; color: var(--ink);
+  background: rgba(170, 150, 255, .14); border: 1px solid rgba(190, 170, 255, .2);
+}
+.live-dot {
+  width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%;
+  background: #5ee6a8; box-shadow: 0 0 calc(8 * var(--u)) #5ee6a8;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.reveal {
+  opacity: 0; transform: translateY(calc(36 * var(--u)));
+  transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Hero */
+#home { height: 100vh; min-height: calc(880 * var(--u)); position: relative; }
+.hero-content {
+  position: absolute;
+  inset-inline-start: calc(67 * var(--u));
+  top: calc(460 * var(--u));
+  max-width: calc(760 * var(--u));
+}
+.hero-h1 { font-weight: 700; font-size: calc(56 * var(--u)); line-height: 1.35; letter-spacing: 0; }
+[dir="ltr"] .hero-h1 { line-height: 1.15; letter-spacing: -0.02em; }
+.hero-h1 .mask { display: block; overflow: hidden; padding-bottom: calc(6 * var(--u)); }
+.hero-h1 .mask span { display: block; }
+.hero-sub { font-size: calc(20 * var(--u)); color: var(--ink-2); margin-top: calc(18 * var(--u)); max-width: calc(580 * var(--u)); line-height: 1.55; }
+.hero-btns { display: flex; gap: calc(11 * var(--u)); margin-top: calc(28 * var(--u)); flex-wrap: wrap; }
+.scroll-card {
+  position: absolute;
+  inset-inline-end: calc(64 * var(--u));
+  top: calc(703 * var(--u));
+  width: calc(193 * var(--u));
+  height: calc(152 * var(--u));
+  border-radius: calc(10 * var(--u));
+  padding: calc(16 * var(--u)) calc(17 * var(--u));
+  background: linear-gradient(160deg, rgba(120, 128, 255, .72), rgba(98, 104, 240, .62));
+  border: 1px solid rgba(210, 210, 255, .3);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  font-size: calc(22 * var(--u)); line-height: 1.25;
+  display: flex; flex-direction: column; justify-content: space-between; text-align: start;
+  transition: transform .35s;
+}
+.scroll-card:hover { transform: translateY(calc(-4 * var(--u))); }
+.scroll-card svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); align-self: flex-end; animation: bobArrow 2.2s ease-in-out infinite; }
+@keyframes bobArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(5 * var(--u))); } }
+
+/* Quiz Section */
+#quiz-sec { padding: calc(140 * var(--u)) calc(64 * var(--u)) calc(60 * var(--u)); }
+.qz { max-width: calc(1060 * var(--u)); margin: 0 auto; border-radius: calc(18 * var(--u)); padding: calc(36 * var(--u)); }
+.qz h2 { font-size: calc(32 * var(--u)); font-weight: 400; margin-bottom: calc(8 * var(--u)); }
+.pg { height: calc(6 * var(--u)); background: rgba(190, 170, 255, .14); border-radius: 999px; overflow: hidden; margin: calc(16 * var(--u)) 0 calc(22 * var(--u)); }
+.pg i { display: block; height: 100%; background: linear-gradient(90deg, var(--peri), #b19cff); transition: width .35s; }
+.qn { font-weight: 600; font-size: calc(20 * var(--u)); }
+.mu { color: var(--ink-2); }
+.ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(240 * var(--u)), 1fr)); gap: calc(12 * var(--u)); margin-top: calc(18 * var(--u)); }
+.op {
+  background: rgba(170, 150, 255, .08); border: 1px solid rgba(190, 170, 255, .18);
+  border-radius: calc(12 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u));
+  color: var(--ink); text-align: start; font-weight: 500; font-size: calc(15.5 * var(--u));
+  transition: transform .2s, border-color .2s, background .2s;
+}
+.op:hover { border-color: var(--peri-2); background: rgba(140, 120, 255, .18); transform: translateY(-2px); }
+.rl { display: flex; gap: calc(10 * var(--u)); flex-wrap: wrap; margin: calc(18 * var(--u)) 0 calc(22 * var(--u)); }
+.lnk { color: var(--ink-3); text-decoration: underline; margin-top: calc(16 * var(--u)); display: inline-block; font-size: calc(14 * var(--u)); }
+.lnk:hover { color: var(--ink); }
+
+/* Services Section */
+#services { padding: calc(110 * var(--u)) calc(64 * var(--u)) calc(120 * var(--u)); }
+.sec-hdr { text-align: center; max-width: calc(720 * var(--u)); margin: 0 auto calc(52 * var(--u)); }
+.sec-hdr h2 { font-weight: 700; font-size: calc(40 * var(--u)); line-height: 1.4; letter-spacing: 0; }
+[dir="ltr"] .sec-hdr h2 { line-height: 1.2; letter-spacing: -0.02em; }
+.sec-hdr p { font-size: calc(18 * var(--u)); color: var(--ink-2); margin-top: calc(14 * var(--u)); }
+.gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); max-width: calc(1220 * var(--u)); margin: 0 auto; }
+.srv-card {
+  position: relative; border-radius: calc(14 * var(--u)); padding: calc(28 * var(--u));
+  display: flex; flex-direction: column; gap: calc(12 * var(--u));
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s, background .3s;
+}
+.srv-card:hover { transform: translateY(calc(-6 * var(--u))); background: var(--glass-hi); border-color: rgba(200, 180, 255, .34); }
+.srv-card.rec {
+  background: linear-gradient(155deg, rgba(122, 114, 255, .36), rgba(90, 70, 220, .22));
+  border-color: rgba(220, 210, 255, .45);
+  box-shadow: 0 calc(24 * var(--u)) calc(70 * var(--u)) rgba(90, 70, 240, .28);
+}
+.thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; margin-bottom: calc(6 * var(--u));
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); cursor: pointer;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.thumb::after { content: ''; position: absolute; inset: 0; background: rgba(9, 5, 32, .12); transition: background .3s ease; }
+.thumb .play {
+  position: absolute; z-index: 1; top: 50%; left: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--peri); color: #0d0830; box-shadow: 0 0 0 6px rgba(111, 120, 255, .3); transition: transform .3s ease, box-shadow .3s ease;
+}
+.thumb .play svg { width: 20px; height: 20px; margin-left: 3px; fill: currentColor; stroke: none; }
+.thumb .len { position: absolute; z-index: 1; left: 10px; bottom: 10px; padding: 2px 9px; border-radius: 8px; font-size: 13px; line-height: 1.6; direction: ltr; color: var(--ink); background: rgba(9, 5, 32, .82); }
+.thumb:hover img { transform: scale(1.05); }
+.thumb:hover::after { background: transparent; }
+.thumb:hover .play { transform: scale(1.1); box-shadow: 0 0 0 12px rgba(111, 120, 255, .3); }
+.thumb:focus-visible { outline: 3px solid var(--peri-2); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .thumb img, .thumb .play { transition: none; } .thumb:hover img, .thumb:hover .play { transform: none; } }
+.srv-top { display: flex; justify-content: space-between; align-items: center; }
+.srv-ic {
+  width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: calc(12 * var(--u));
+  background: rgba(140, 120, 255, .2); border: 1px solid rgba(200, 180, 255, .25);
+  display: grid; place-items: center; color: #fff;
+}
+.srv-ic svg { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.bd {
+  font-family: var(--mono); font-size: calc(12 * var(--u)); padding: calc(4 * var(--u)) calc(10 * var(--u));
+  border-radius: 999px; background: var(--peri); color: var(--navy); font-weight: 600;
+}
+.srv-card h3 { font-size: calc(24 * var(--u)); font-weight: 500; margin-top: calc(10 * var(--u)); }
+.srv-card p { font-size: calc(15.5 * var(--u)); color: var(--ink-2); line-height: 1.55; }
+.act { display: flex; gap: calc(8 * var(--u)); margin-top: auto; padding-top: calc(16 * var(--u)); border-top: 1px solid rgba(210, 195, 255, .14); }
+.act .btn { flex: 1; }
+
+/* Contact & Footer */
+#end { min-height: 100vh; padding: calc(120 * var(--u)) calc(64 * var(--u)) calc(36 * var(--u)); display: flex; flex-direction: column; }
+.cg { display: grid; grid-template-columns: 1.45fr 1fr; gap: calc(24 * var(--u)); max-width: calc(1100 * var(--u)); width: 100%; margin: 0 auto; }
+.box { border-radius: calc(18 * var(--u)); padding: calc(32 * var(--u)); }
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--u)); }
+.fg .fl { grid-column: 1 / -1; }
+label { display: block; font-size: calc(13.5 * var(--u)); font-weight: 600; color: var(--ink-2); margin-bottom: calc(6 * var(--u)); }
+input, select, textarea {
+  width: 100%; background: rgba(16, 10, 50, .55); border: 1px solid rgba(196, 178, 255, .2);
+  border-radius: calc(10 * var(--u)); padding: calc(11 * var(--u)) calc(14 * var(--u));
+  font: inherit; font-size: calc(15 * var(--u)); color: var(--ink);
+}
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--peri-2); border-color: var(--peri-2); }
+textarea { min-height: calc(100 * var(--u)); resize: vertical; }
+.ms { margin-top: calc(12 * var(--u)); font-weight: 600; color: #7cf0bd; font-size: calc(14 * var(--u)); }
+.ms.er { color: #ff8fb1; }
+.sd { display: flex; flex-direction: column; gap: calc(16 * var(--u)); justify-content: center; }
+.wa { background: #1fa855; color: #fff; }
+.wa:hover { background: #24bd60; }
+.soc { display: flex; gap: calc(14 * var(--u)); flex-wrap: wrap; }
+.soc a { color: var(--ink-2); font-size: calc(15 * var(--u)); text-decoration: underline; }
+.soc a:hover { color: #fff; }
+
+.footer { margin-top: auto; padding-top: calc(110 * var(--u)); }
+.legal {
+  display: flex; justify-content: space-between; padding-top: calc(22 * var(--u));
+  border-top: 1px solid var(--line); font-size: calc(14 * var(--u)); color: var(--ink-3);
+}
+.wordmark {
+  font-weight: 700; font-size: calc(180 * var(--u)); line-height: .95; letter-spacing: 0;
+  text-align: center; margin-top: calc(26 * var(--u));
+  background: linear-gradient(180deg, rgba(210, 195, 255, .22), rgba(210, 195, 255, 0) 85%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none;
+}
+[dir="ltr"] .wordmark { line-height: .85; letter-spacing: -0.04em; }
+
+/* Modal */
+dialog {
+  border: 1px solid rgba(205, 190, 255, .22); border-radius: calc(18 * var(--u)); padding: 0;
+  width: min(860px, 94vw, 94vh); max-height: 94vh; overflow: auto; margin: auto; scrollbar-width: thin; scrollbar-color: #3A3170 transparent;
+  background: linear-gradient(180deg, rgba(28, 18, 72, .96), rgba(16, 10, 46, .98));
+  color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
+dialog::backdrop { background: rgba(6, 3, 22, .75); backdrop-filter: blur(6px); }
+.dh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.dh h3 { font-size: 19px; font-weight: 600; }
+.vid { aspect-ratio: 16 / 9; background: #090520; display: grid; place-items: center; color: var(--ink-2); text-align: center; padding: 20px; }
+.vid:has(video) { padding: 0; position: relative; }
+.vid iframe, .vid video { width: 100%; height: 100%; border: 0; display: block; }
+.vid .soon { position: absolute; inset-inline: 0; bottom: 0; margin: 0; padding: 10px 16px; font-size: 14px; color: var(--ink); background: rgba(9, 5, 32, .82); }
+.vid .pl { width: 56px; height: 56px; border-radius: 50%; background: var(--peri); display: grid; place-items: center; margin: 0 auto 10px; color: var(--navy); }
+.db { padding: 18px 20px 22px; }
+.db p { margin-bottom: 16px; color: var(--ink-2); line-height: 1.6; }
+.db .pb { color: var(--ink); font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.db h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.db ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 22px; }
+.db li { position: relative; padding-inline-start: 20px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.db li::before { content: ''; position: absolute; inset-inline-start: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--peri); }
+@media (max-width: 640px) { .db ul { grid-template-columns: 1fr; } }
+
+@media (max-width: 820px) {
+  .nav { top: 14px; left: 16px; right: 16px; height: 44px; }
+  .logo { font-size: 18px; gap: 10px; }
+  .logo-mark { width: 28px; height: 28px; }
+  .nav-menu, .nav-pill.dark { display: none; }
+  .nav-pill.glass { height: 38px; font-size: 13px; padding: 0 13px; border-radius: 9px; }
+
+  #home { min-height: 100svh; height: 100svh; }
+  .hero-content { inset-inline-start: 20px; inset-inline-end: 20px; top: auto; bottom: 140px; }
+  .hero-h1 { font-size: 36px; }
+  .hero-sub { font-size: 16px; margin-top: 12px; }
+  .btn { height: 44px; font-size: 14.5px; padding: 0 16px; border-radius: 10px; }
+  .scroll-card { inset-inline-end: 20px; top: auto; bottom: 26px; width: 150px; height: 88px; font-size: 16px; padding: 12px 14px; }
+
+  #quiz-sec { padding: 80px 16px 40px; }
+  .qz { padding: 22px; border-radius: 14px; }
+  .qz h2 { font-size: 24px; }
+  .ops { grid-template-columns: 1fr; }
+
+  #services { padding: 70px 16px 80px; }
+  .sec-hdr h2 { font-size: 32px; }
+  .sec-hdr p { font-size: 15.5px; }
+  .gr { grid-template-columns: 1fr; gap: 14px; }
+  .srv-card { padding: 22px; }
+  .srv-card h3 { font-size: 21px; }
+
+  #end { padding: 70px 16px 26px; }
+  .cg, .fg { grid-template-columns: 1fr; }
+  .box { padding: 22px; border-radius: 14px; }
+  .legal { flex-direction: column; gap: 8px; font-size: 12px; }
+  .wordmark { font-size: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  html.anim [data-in], .reveal { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="scene-day" id="sceneDay">
+    <video id="pondvid" class="pondvid" muted loop playsinline preload="auto" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261104_160514_d8369d6e-d8ba-4532-9751-b32e0c8aaf75.mp4"></video>
+    <canvas id="pondfx"></canvas>
+  </div>
+  <div class="scene-violet" id="sceneViolet"></div>
+  <div class="scene-night" id="sceneNight"></div>
+  <canvas id="koifx"></canvas>
+</div>
+
+<nav class="nav" id="nav" data-in="nav">
+  <a href="#home" class="logo">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path d="M28 18a10 10 0 1 1-10-10" stroke="#6F78FF" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="25.5" cy="10.5" r="3" fill="#6F78FF"/>
+    </svg>
+    <span data-i="brand"></span>
+  </a>
+  <div class="nav-menu">
+    <a href="#home" class="nav-item" data-i="n1"></a>
+    <a href="#services" class="nav-item" data-i="n2"></a>
+    <a href="#contact" class="nav-item" data-i="n3"></a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-pill glass" id="lg" type="button" aria-label="Language"></button>
+    <a href="#contact" class="nav-pill dark" data-i="nb"></a>
+  </div>
+</nav>
+
+<main id="top">
+  <section id="home">
+    <div class="hero-content">
+      <h1 class="hero-h1"><span class="mask"><span data-in="h1" data-i="h1"></span></span></h1>
+      <p class="hero-sub" data-in="sub" data-i="hp"></p>
+      <div class="hero-btns" data-in="btns">
+        <a class="btn fill" href="#services" data-i="b1"></a>
+        <a class="btn ghost" href="#contact" data-i="b2"></a>
+      </div>
+    </div>
+    <button class="scroll-card" id="scrollCard" data-in="card" type="button">
+      <span data-i="scroll"></span>
+      <svg viewBox="0 0 22 22" fill="none"><path d="M11 3 v15 M5 12 l6 6 6-6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <section id="quiz-sec">
+    <div class="qz glass-card reveal" aria-live="polite"><div id="qz"></div></div>
+  </section>
+
+  <section id="services">
+    <div class="sec-hdr reveal">
+      <h2 data-i="svt"></h2>
+      <p data-i="svs"></p>
+    </div>
+    <div class="gr" id="gr"></div>
+  </section>
+
+  <section id="end">
+    <div id="contact">
+      <div class="sec-hdr reveal">
+        <h2 data-i="ct"></h2>
+        <p data-i="cs"></p>
+      </div>
+      <div class="cg">
+        <form class="box glass-card reveal" id="f">
+          <div class="fg">
+            <div><label for="n" data-i="fn"></label><input id="n" name="name" required autocomplete="name"></div>
+            <div><label for="co" data-i="fc"></label><input id="co" name="company" autocomplete="organization"></div>
+            <div><label for="em" data-i="fm"></label><input id="em" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="ph" data-i="fp"></label><input id="ph" name="phone" type="tel" required autocomplete="tel"></div>
+            <div class="fl"><label for="sel" data-i="fs"></label><select id="sel" name="service"></select></div>
+            <div class="fl"><label for="ms" data-i="fg"></label><textarea id="ms" name="message"></textarea></div>
+          </div>
+          <button class="btn fill" style="margin-top:16px" data-i="send"></button>
+          <p class="ms" id="fm" role="status"></p>
+        </form>
+        <div class="box glass-card sd reveal">
+          <a class="btn wa" id="wa" target="_blank" rel="noopener" data-i="wa"></a>
+          <a id="mail" style="font-size:calc(16 * var(--u));color:var(--ink-2)"></a>
+          <div class="soc" id="soc"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="legal">
+        <span><span data-i="brand"></span> © <span id="yr"></span></span>
+        <span data-i="rt"></span>
+      </div>
+      <div class="wordmark" aria-hidden="true" data-i="brand"></div>
+    </footer>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="mt">
+  <div class="dh"><h3 id="mt"></h3><button class="btn ghost sm" id="cl" type="button"></button></div>
+  <div class="vid" id="mv"></div>
+  <div class="db"><p class="pb" id="mb"></p><p id="mx"></p><h4 id="mh"></h4><ul id="ml"></ul><button class="btn fill" id="mr" type="button"></button></div>
+</dialog>
+
+<script>
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+
+  function setUnit() {
+    const w = root.clientWidth;
+    root.style.setProperty("--u", (w > 820 ? w / 1440 : w / 390) + "px");
+  }
+  setUnit();
+  addEventListener("resize", setUnit);
+
+  const ptr = window.__ptr = { u: 0.5, v: 0.5, tx: 0, ty: 0, inside: false };
+  addEventListener("pointermove", (e) => {
+    const w = innerWidth || 1, h = innerHeight || 1;
+    ptr.u = e.clientX / w;
+    ptr.v = 1 - e.clientY / h;
+    ptr.tx = ptr.u * 2 - 1;
+    ptr.ty = ptr.v * 2 - 1;
+    ptr.inside = true;
+  }, { passive: true });
+  root.addEventListener("pointerleave", () => { ptr.inside = false; ptr.tx = 0; ptr.ty = 0; });
+
+  const sceneDay = document.getElementById("sceneDay");
+  const sceneViolet = document.getElementById("sceneViolet");
+  const sceneNight = document.getElementById("sceneNight");
+  const nav = document.getElementById("nav");
+  const endEl = document.getElementById("end");
+  const pondvid = document.getElementById("pondvid");
+  const pondfx = document.getElementById("pondfx");
+
+  if (reduced) { pondvid.removeAttribute("src"); pondvid.load(); }
+
+  function smoothstep(a, b, v) {
+    const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  }
+  function updateCrossfade() {
+    const h = innerHeight || 900, y = scrollY;
+    const toViolet = smoothstep(0.15 * h, 1.05 * h, y);
+    const endTop = endEl.offsetTop;
+    const toNight = smoothstep(endTop - 1.1 * h, endTop - 0.1 * h, y);
+
+    sceneDay.style.opacity = 1 - toViolet;
+    sceneDay.style.transform = `scale(${1 + 0.08 * toViolet}) translateY(${-0.06 * y}px)`;
+    sceneViolet.style.opacity = toViolet * (1 - toNight);
+    sceneNight.style.opacity = toNight;
+    nav.classList.toggle("scrolled", y > 0.5 * h);
+
+    if (!reduced) {
+      if (toViolet < 0.999) {
+        if (pondvid.paused && pondvid.readyState >= 2) pondvid.play().catch(() => {});
+      } else if (!pondvid.paused) {
+        pondvid.pause();
+      }
+    }
+  }
+  addEventListener("scroll", updateCrossfade, { passive: true });
+  addEventListener("resize", updateCrossfade);
+  updateCrossfade();
+
+  document.getElementById("scrollCard").addEventListener("click", () => {
+    document.getElementById("quiz-sec").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+
+  if (reduced) {
+    root.classList.remove("anim");
+  } else {
+    const ease = "cubic-bezier(.2,.75,.2,1)";
+    const anims = [
+      ["[data-in='nav']", [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }], 0, 900],
+      ["[data-in='h1']", [{ opacity: 0, transform: "translateY(105%)" }, { opacity: 1, transform: "none" }], 250, 1100],
+      ["[data-in='sub']", [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], 520, 900],
+      ["[data-in='btns']", [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], 680, 900],
+      ["[data-in='card']", [{ opacity: 0, transform: "translateY(40px) scale(.96)" }, { opacity: 1, transform: "none" }], 820, 1100]
+    ];
+    for (const [sel, kf, delay, duration] of anims) {
+      const el = document.querySelector(sel);
+      if (el) el.animate(kf, { delay, duration, easing: ease, fill: "backwards" });
+    }
+    requestAnimationFrame(() => root.classList.remove("anim"));
+    setTimeout(() => root.classList.remove("anim"), 3000);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // WebGL hover ripple lens
+  if (!reduced) {
+    const gl = pondfx.getContext("webgl", { alpha: false, antialias: false });
+    let ready = false;
+    pondvid.addEventListener("playing", () => { ready = true; pondfx.classList.add("show"); }, { once: true });
+    if (!gl) {
+      pondvid.classList.add("show");
+    } else {
+      const vsSrc = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+      const fsSrc = `
+        precision mediump float;
+        uniform sampler2D tex;
+        uniform float time;
+        uniform vec2 mouse;
+        uniform float presence;
+        uniform vec2 scale;
+        uniform vec2 tilt;
+        varying vec2 vUv;
+        vec2 sampleUv(vec2 uv) { return (uv - 0.5) * scale + 0.5 + tilt; }
+        void main() {
+          float dist = distance(vUv, mouse);
+          float ripple = sin(dist * 20.0 - time * 5.0) * 0.006;
+          float strength = smoothstep(0.2, 0.0, dist) * presence;
+          vec2 offset = normalize(vUv - mouse + 1e-5) * ripple * strength;
+          float r = texture2D(tex, sampleUv(vUv + offset + vec2(0.005, 0.0) * strength)).r;
+          float g = texture2D(tex, sampleUv(vUv + offset)).g;
+          float b = texture2D(tex, sampleUv(vUv + offset - vec2(0.005, 0.0) * strength)).b;
+          gl_FragColor = vec4(r, g, b, 1.0);
+        }`;
+      const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        pondvid.classList.add("show");
+      } else {
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+        const locP = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(locP);
+        gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        const uTime = gl.getUniformLocation(prog, "time");
+        const uMouse = gl.getUniformLocation(prog, "mouse");
+        const uPres = gl.getUniformLocation(prog, "presence");
+        const uScale = gl.getUniformLocation(prog, "scale");
+        const uTilt = gl.getUniformLocation(prog, "tilt");
+
+        function resizeLens() {
+          const dpr = Math.min(devicePixelRatio || 1, 1.5);
+          pondfx.width = Math.round(innerWidth * dpr);
+          pondfx.height = Math.round(innerHeight * dpr);
+          gl.viewport(0, 0, pondfx.width, pondfx.height);
+        }
+        resizeLens();
+        addEventListener("resize", resizeLens);
+
+        let last = performance.now(), start = last, presence = 0, tx = 0, ty = 0, mx = 0.5, my = 0.5;
+        const V = 1276 / 720;
+        function tick(now) {
+          requestAnimationFrame(tick);
+          const dt = Math.min((now - last) * 0.001, 0.05);
+          last = now;
+          if (!ready || pondvid.paused || pondvid.readyState < 2) return;
+          if (ptr.inside) { mx = ptr.u; my = ptr.v; }
+          presence += ((ptr.inside ? 1 : 0) - presence) * (1 - Math.exp(-6 * dt));
+          const kt = 1 - Math.exp(-dt / 0.1);
+          tx += (ptr.tx - tx) * kt;
+          ty += (ptr.ty - ty) * kt;
+          const A = pondfx.width / (pondfx.height || 1);
+          const sx = (A > V ? 1 : A / V) * 0.975;
+          const sy = (A > V ? V / A : 1) * 0.975;
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pondvid);
+          gl.uniform1f(uTime, (now - start) * 0.001);
+          gl.uniform2f(uMouse, mx, my);
+          gl.uniform1f(uPres, presence);
+          gl.uniform2f(uScale, sx, sy);
+          gl.uniform2f(uTilt, tx * 0.009 * sx, ty * 0.009 * sy);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        requestAnimationFrame(tick);
+      }
+    }
+  }
+
+  // ===== SaaS Catalog, Quiz, Bilingual AR/EN & Contact =====
+  const CFG = { whatsapp: '', email: 'your-email@example.com', endpoint: '', social: { Instagram: '#', Facebook: '#', LinkedIn: '#' } };
+  const S = [
+    { id: 'crm', ic: 'M3 3v18h18M7 15l4-4 3 3 5-6', video: 'videos/sales.mp4',
+      ar: ['إدارة المبيعات والعملاء', 'تابع عملاءك وصفقاتك في مكان واحد مع تقارير مبيعات واضحة.', 'يجمع بيانات العملاء والفرص البيعية، ويذكّرك بمتابعة كل عميل، ويعرض تقارير تساعدك تفهم مبيعاتك وتزيدها.',
+        ["زبون طلب سعر ونسيته، والبيعة راحت لغيرك.",["كل زبون ببياناته وآخر تواصل معاه","الصفقات مرتبة بالمراحل، تسحبها من مرحلة لمرحلة","مواعيد متابعة وتنبيهات حسب الأهمية","تقارير توريك المبيعات وأداء كل موظف"]]],
+      en: ['Sales & CRM', 'Track customers and deals in one place with clear sales reports.', 'Keeps customer and lead data together, reminds you to follow up, and shows reports that help you understand and grow sales.',
+        ["A lead asked for a price, you forgot, and someone else got the sale.",["Every customer with their details and last contact","Deals laid out by stage, dragged from one to the next","Follow-up dates and reminders by priority","Reports on sales and on each team member"]]] },
+    { id: 'inv', ic: 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8', video: 'videos/inventory.mp4',
+      ar: ['إدارة المخزون', 'راقب المنتجات الداخلة والخارجة مع تنبيهات النقص بدون جرد يدوي.', 'تتبع الكميات أول بأول، وتنبيهات عند قرب نفاد المنتج، وتقارير مخزون تساعدك تشتري صح.',
+        ["الزبون جاهز يشري، والبضاعة نفدت وإنت آخر من يعرف.",["الكميات تتحدث مع كل وارد وصادر","تنبيه لما المنتج ينزل عن الحد الأدنى","طلب شراء للمورد من نفس الشاشة","أكثر من مخزن، ونقل البضاعة بينهم"]]],
+      en: ['Inventory Management', 'Monitor stock in and out, with low-stock alerts and no manual counting.', 'Track quantities as they change, get alerts before items run out, and use stock reports to buy smarter.',
+        ["The customer is ready to buy, the item is gone, and you are the last to know.",["Quantities update with every item in or out","An alert when a product drops below its minimum","Purchase orders from the same screen","Several warehouses, with transfers between them"]]] },
+    { id: 'hr', ic: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', video: 'videos/hr.mp4',
+      ar: ['إدارة الموارد البشرية', 'سجلات الموظفين والحضور والإجازات والرواتب في نظام واحد.', 'ملفات الموظفين، تسجيل الحضور، طلبات الإجازة، وتقارير الرواتب بدون أوراق وملفات متفرقة.',
+        ["آخر الشهر وصل، والمرتبات مازالت على الورق.",["ملف لكل موظف فيه عقوده ومستنداته","الحضور والانصراف والتأخير يوم بيوم","طلبات الإجازة والموافقة عليها والرصيد الباقي","المرتبات تتحسب بالبدلات والخصومات وتطلع كشف جاهز"]]],
+      en: ['HR Management', 'Employee records, attendance, leave and payroll in one system.', 'Employee files, attendance, leave requests and payroll reports without scattered paperwork.',
+        ["Payday is here and salaries are still on paper.",["A file for each employee with contracts and documents","Daily attendance, departures and lateness","Leave requests, approvals and remaining balance","Payroll worked out with allowances and deductions, ready as a sheet"]]] },
+    { id: 'pm', ic: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', video: 'videos/projects.mp4',
+      ar: ['إدارة المشاريع والمهام', 'وزّع المهام وتابع تقدم الفريق وإنجاز المشاريع بسهولة.', 'عيّن المهام، تابع نسب الإنجاز، وخلي الفريق يتعاون في مكان واحد مع تقارير عن سير كل مشروع.',
+        ["التسليم بكرة، وكل واحد يقول مش أنا.",["كل مهمة ليها صاحب وموعد وأولوية","لوحة تسحب فيها المهمة من الانتظار للتنفيذ للإنجاز","المتأخر يبان بلون واضح","نسبة إنجاز كل مشروع قدامك"]]],
+      en: ['Projects & Tasks', 'Assign tasks and follow team progress and project delivery easily.', 'Assign work, follow progress and let the team collaborate in one place, with reports on every project.',
+        ["The deadline is tomorrow and nobody owns the task.",["Every task has an owner, a date and a priority","A board to drag tasks from waiting to in progress to done","Late work stands out in colour","Completion shown for every project"]]] },
+    { id: 'book', ic: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', video: 'videos/bookings.mp4',
+      ar: ['إدارة الحجوزات والمواعيد', 'حجز أونلاين وجدولة مواعيد وإشعارات تلقائية للعملاء.', 'عملاؤك يحجزون بأنفسهم، وإنت تنظم المواعيد من لوحة وحدة، مع تذكيرات تقلل الغياب.',
+        ["موعد واحد انعطى لأكثر من زبون، والمحل زحمة.",["رابط حجز تبعته للزبون ويحجز بروحه","النظام ما يقبلش موعدين لنفس الموظف في نفس الوقت","تقويم لكل موظف بدوامه وخدماته","رسائل تأكيد وتذكير جاهزة لواتساب"]]],
+      en: ['Bookings & Appointments', 'Online booking, scheduling and automatic customer notifications.', 'Customers book on their own while you manage every slot from one dashboard, with reminders that cut no-shows.',
+        ["One slot given to several customers, and a crowded shop.",["A booking link customers use on their own","No double booking for the same staff member","A calendar per staff member with hours and services","Confirmation and reminder messages ready for WhatsApp"]]] },
+    { id: 'shop', ic: 'M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20h.01M18 20h.01', video: 'videos/stores.mp4',
+      ar: ['إدارة المتاجر الإلكترونية', 'المنتجات والطلبات والدفع والعملاء وتحليلات المبيعات في لوحة وحدة.', 'أدر متجرك كامل: المنتجات والطلبات والمدفوعات والعملاء، مع تحليلات توريك شن يباع أكثر.',
+        ["الطلبات ضايعة بين الرسائل، والزبون ما يستناش.",["المنتجات والتصنيفات والكميات","كل طلب بحالته: جديد، قيد التجهيز، تم الشحن، مكتمل","المدفوعات وحالة كل دفعة","الشحن والتوصيل برقم تتبع، والعروض والخصومات"]]],
+      en: ['E-commerce Management', 'Products, orders, payments and sales analytics in one dashboard.', 'Run the whole store: products, orders, payments and customers, with analytics showing what sells best.',
+        ["Orders get lost in messages, and customers do not wait.",["Products, categories and quantities","Every order with its status, from new to completed","Payments and the state of each one","Shipping with tracking numbers, offers and discounts"]]] },
+    { id: 'auto', ic: 'M13 2L3 14h9l-1 8 10-12h-9z', video: 'videos/automation.mp4',
+      ar: ['أتمتة الأعمال', 'أتمت المهام المتكررة واربط تطبيقاتك وخلي الإشعارات تمشي لوحدها.', 'نربط أدواتك ببعض ونبني سير عمل تلقائي يوفر وقت فريقك ويقلل الأخطاء اليدوية.',
+        ["نسخ ولصق وإرسال، ونفس الشغل كل يوم.",["سير عمل خطوة بخطوة، يبدأ وحده لما يصير حدث أو في وقت محدد","قوالب جاهزة تبدأ بيها بسرعة","ربط مع موقعك وتطبيقاتك الأخرى","سجل يوريك شن اشتغل وشن فشل"]]],
+      en: ['Business Automation', 'Automate repeated tasks, connect your apps and let notifications run themselves.', 'We connect your tools and build automatic workflows that save your team time and cut manual errors.',
+        ["Copy, paste, send: the same work every day.",["Step-by-step workflows that start on an event or a schedule","Ready templates to start fast","Connections to your site and other apps","A log of what ran and what failed"]]] },
+    { id: 'dar', ic: 'M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10', video: 'videos/rentals.mp4',
+      ar: ['دار لإدارة العقارات', 'الوحدات والمستأجرين والإيجارات والعقود، والمتأخر يبان طول.', 'تعرف من دفع ومن تأخر، وأي عقد قرّب يكمل، وشن صرفت على الصيانة.',
+        ["الإيجار تأخر، والعقد ما تعرفش وين حطيته.",["كل وحدة ومستأجرها وإيجارها","المدفوع والمستحق والمتأخر من الإيجارات","العقود ومواعيد تجديدها","طلبات الصيانة والمصاريف وتقارير مالية"]]],
+      en: ['Dar Property Management', 'Units, tenants, rent and contracts, with late payments in plain sight.', 'See who paid and who is late, which contracts are ending, and what you spent on maintenance.',
+        ["Rent is late and you cannot find the contract.",["Every unit with its tenant and rent","Rent paid, due and overdue","Contracts and their renewal dates","Maintenance requests, expenses and financial reports"]]] }
+  ];
+  const Q = [
+    { t: 'q1', w: 3, o: [['o_sales', 'crm', 'shop'], ['o_cust', 'crm'], ['o_staff', 'pm', 'hr'], ['o_inv', 'inv', 'shop'], ['o_auto', 'auto'], ['o_book', 'book'], ['o_shop', 'shop'], ['o_unsure', 'crm', 'auto', 'pm']] },
+    { t: 'q2', w: 1, o: [['t_shop', 'shop', 'inv'], ['t_trade', 'inv', 'crm'], ['t_serv', 'book', 'crm'], ['t_cafe', 'book', 'inv'], ['t_office', 'hr', 'pm'], ['t_start', 'crm', 'pm', 'auto'], ['t_other', 'auto']] },
+    { t: 'q3', w: 1, o: [['g_time', 'auto', 'pm'], ['g_profit', 'crm', 'shop'], ['g_cs', 'crm', 'book'], ['g_org', 'pm', 'hr'], ['g_grow', 'crm', 'auto']] }
+  ];
+  const T = {
+    ar: {
+      brand: 'أورفيكسا', n1: 'الرئيسية', n2: 'خدمات SaaS', n3: 'تواصل معنا', nb: 'تحدث معنا', scroll: 'اسحب للأسفل\nواكتشف',
+      h1: 'نحوّل أفكارك وأعمالك إلى حلول رقمية أكثر ذكاءً', hp: 'اكتشف حلول SaaS المصممة لتنظيم أعمالك وزيادة مبيعاتك وتوفير وقتك.', b1: 'اكتشف خدماتنا', b2: 'تحدث مع فريقنا',
+      qt: 'شنو تبي تطوّر في مشروعك؟', q1: 'شن أكثر حاجة تبي تحسّنها في عملك؟', q2: 'شن نوع نشاطك؟', q3: 'شن النتيجة اللي تبي توصل لها؟',
+      o_sales: 'زيادة المبيعات', o_cust: 'إدارة العملاء', o_staff: 'تنظيم الموظفين والمهام', o_inv: 'إدارة المخزون والطلبات', o_auto: 'أتمتة الأعمال وتقليل العمل اليدوي', o_book: 'إدارة الحجوزات والمواعيد', o_shop: 'إنشاء متجر أو منصة إلكترونية', o_unsure: 'مش متأكد، نبي نكتشف الحل المناسب',
+      t_shop: 'متجر إلكتروني', t_trade: 'شركة تجارية', t_serv: 'شركة خدمات', t_cafe: 'مطعم أو مقهى', t_office: 'مؤسسة أو مكتب', t_start: 'مشروع ناشئ', t_other: 'نشاط آخر',
+      g_time: 'توفير الوقت وتقليل التكاليف', g_profit: 'زيادة الأرباح والمبيعات', g_cs: 'تحسين خدمة العملاء', g_org: 'تنظيم وإدارة العمل', g_grow: 'التوسع والنمو',
+      res: 'بناءً على إجاباتك، هذه الحلول اللي ممكن تساعدك.', see: 'شاهد الحلول المناسبة لي', again: 'ابدأ من جديد', back: 'رجوع', of: 'من',
+      svt: 'خدمات SaaS', svs: 'حلول جاهزة تنمّي أعمالك. اختر الخدمة وشاهد العرض التجريبي.', demo: 'شاهد العرض', req: 'اطلب الخدمة', rec: 'مناسبة لك', cl: 'إغلاق', does: 'شن يدير النظام؟', soon: 'الفيديو قريب. هذي صورة منه.',
+      ph: 'فيديو تجريبي (Placeholder): أضف رابط الفيديو في حقل video لهذه الخدمة.',
+      ct: 'تواصل معنا', cs: 'اكتب لنا وبنرد عليك في أقرب وقت.', fn: 'الاسم الكامل', fc: 'اسم الشركة (اختياري)', fm: 'البريد الإلكتروني', fp: 'الهاتف / واتساب', fs: 'الخدمة المطلوبة', fg: 'رسالتك', pick: 'اختر خدمة',
+      send: 'أرسل طلبك', ok: 'وصلنا طلبك، وبنتواصل معك قريباً.', err: 'تعذر الإرسال، حاول مرة أخرى.', wa: 'تواصل عبر واتساب', rt: 'أدوات بسيطة. عمل أذكى كل يوم. · جميع الحقوق محفوظة', lg: 'English'
+    },
+    en: {
+      brand: 'ORVEXA', n1: 'Home', n2: 'SaaS Services', n3: 'Contact', nb: 'Talk to us', scroll: 'Scroll down\n& discover',
+      h1: 'We turn your ideas and business into smarter digital solutions', hp: 'Discover SaaS solutions built to organize your work, grow your sales and save your time.', b1: 'Explore services', b2: 'Talk to our team',
+      qt: 'What do you want to improve in your business?', q1: 'What do you most want to improve?', q2: 'What kind of business do you run?', q3: 'What result do you want to reach?',
+      o_sales: 'Increase sales', o_cust: 'Manage customers', o_staff: 'Organize staff and tasks', o_inv: 'Manage inventory and orders', o_auto: 'Automate work and cut manual tasks', o_book: 'Manage bookings and appointments', o_shop: 'Build an online store or platform', o_unsure: 'Not sure, help me find the right fit',
+      t_shop: 'Online store', t_trade: 'Trading company', t_serv: 'Service company', t_cafe: 'Restaurant or café', t_office: 'Organization or office', t_start: 'Startup', t_other: 'Something else',
+      g_time: 'Save time and cut costs', g_profit: 'Increase profit and sales', g_cs: 'Improve customer service', g_org: 'Organize and manage work', g_grow: 'Expand and grow',
+      res: 'Based on your answers, these solutions can help you.', see: 'Show my matching solutions', again: 'Start over', back: 'Back', of: 'of',
+      svt: 'SaaS Services', svs: 'Ready-made solutions that grow your business. Pick a service and watch the demo.', demo: 'Watch demo', req: 'Request service', rec: 'Matches you', cl: 'Close', does: 'What the system does', soon: 'Video coming soon. This is a still from it.',
+      ph: 'Demo video (placeholder): add the video URL in this service’s video field.',
+      ct: 'Contact us', cs: 'Write to us and we will reply as soon as possible.', fn: 'Full name', fc: 'Company (optional)', fm: 'Email', fp: 'Phone / WhatsApp', fs: 'Service needed', fg: 'Your message', pick: 'Choose a service',
+      send: 'Send request', ok: 'We received your request and will contact you soon.', err: 'Could not send. Please try again.', wa: 'Chat on WhatsApp', rt: 'Simple SaaS. Smarter Everyday Work. · All rights reserved', lg: 'العربية'
+    }
+  };
+
+  let L = 'ar', st = { i: 0, a: [], rec: [] };
+  try { L = localStorage.getItem('l') || 'ar'; } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const svc = id => S.find(s => s.id === id);
+
+  function rq() {
+    const t = T[L], n = Q.length;
+    if (st.i >= n) {
+      const r = st.rec = score();
+      $('qz').innerHTML = `<h2>${t.qt}</h2><p class="mu">${t.res}</p><div class="rl">${r.map(id => `<div class="chip"><span class="live-dot"></span>${svc(id)[L][0]}</div>`).join('')}</div><button class="btn fill" id="see" type="button">${t.see}</button><br><button class="lnk" id="again" type="button">${t.again}</button>`;
+      $('see').onclick = () => { rs(); $('services').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
+      $('again').onclick = () => { st = { i: 0, a: [], rec: [] }; rq(); rs(); };
+      return;
+    }
+    const q = Q[st.i];
+    $('qz').innerHTML = `<h2>${t.qt}</h2><div class="pg"><i style="width:${(st.i / n) * 100}%"></i></div><p class="qn">${t[q.t]} <span class="mu" style="font-weight:400;font-size:calc(14 * var(--u))">(${st.i + 1} ${t.of} ${n})</span></p><div class="ops">${q.o.map((o, k) => `<button class="op" data-k="${k}" type="button">${t[o[0]]}</button>`).join('')}</div>${st.i ? `<button class="lnk" id="bk" type="button">${t.back}</button>` : ''}`;
+    $('qz').querySelectorAll('.op').forEach(b => b.onclick = () => { st.a[st.i] = +b.dataset.k; st.i++; rq(); });
+    if ($('bk')) $('bk').onclick = () => { st.i--; rq(); };
+  }
+  function score() {
+    const s = {};
+    Q.forEach((q, i) => q.o[st.a[i]].slice(1).forEach(id => s[id] = (s[id] || 0) + q.w));
+    return S.map(x => x.id).filter(id => s[id]).sort((a, b) => s[b] - s[a]).slice(0, 3);
+  }
+  function rs() {
+    const t = T[L];
+    $('gr').innerHTML = S.map(s => {
+      const x = s[L], r = st.rec.includes(s.id);
+      return `<article class="srv-card glass-card${r ? ' rec' : ''}">${thumb(s)}<div class="srv-top"><div class="srv-ic">${ic(s.ic)}</div>${r ? `<span class="bd">${t.rec}</span>` : ''}</div><h3>${x[0]}</h3><p>${x[1]}</p><div class="act"><button class="btn ghost sm" data-d="${s.id}" type="button">${t.demo}</button><button class="btn fill sm" data-r="${s.id}" type="button">${t.req}</button></div></article>`;
+    }).join('');
+  }
+  const poster = u => u.replace(/([^/]+)\.mp4$/, 'posters/$1.jpg');
+  // English visitors get videos/en/<name>.mp4; if it is missing, the Arabic one shows instead
+  const src = s => L === 'en' && /\.mp4$/.test(s.video || '') ? s.video.replace(/([^/]+)$/, 'en/$1') : s.video;
+  function thumb(s) {
+    if (!/\.mp4$/.test(s.video || '')) return '';
+    return `<button class="thumb" data-d="${s.id}" type="button" aria-label="${T[L].demo}: ${s[L][0]}"><img src="${poster(src(s))}" data-ar="${poster(s.video)}" alt="" width="1280" height="720" loading="lazy" onerror="if(this.dataset.ar&&this.getAttribute('src')!==this.dataset.ar)this.src=this.dataset.ar;else this.style.visibility='hidden'"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span class="len">0:18</span></button>`;
+  }
+  function vid(u) {
+    if (!u) return `<div><div class="pl">${ic('M7 4v16l13-8z')}</div><p style="margin:0;font-size:14px">${T[L].ph}</p></div>`;
+    let m = u.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    if (m) return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen title="demo"></iframe>`;
+    m = u.match(/vimeo\.com\/(\d+)/);
+    if (m) return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen title="demo"></iframe>`;
+    return `<video src="${u}" poster="${poster(u)}" controls autoplay playsinline></video>`;
+  }
+  function openD(id) {
+    const s = svc(id), x = s[L];
+    $('mt').textContent = x[0]; $('mx').textContent = x[2]; $('mv').innerHTML = vid(src(s)); $('mr').dataset.r = id;
+    $('mb').textContent = x[3][0]; $('mh').textContent = T[L].does; $('ml').innerHTML = x[3][1].map(f => `<li>${f}</li>`).join('');
+    const v = $('mv').querySelector('video');
+    if (v) v.onerror = () => { if (!v.isConnected) return; if (v.getAttribute('src') !== s.video) { v.poster = poster(s.video); v.src = s.video; return; } v.removeAttribute('controls'); $('mv').insertAdjacentHTML('beforeend', `<p class="soon">${T[L].soon}</p>`); };
+    $('dlg').showModal();
+  }
+  function request(id) {
+    $('sel').value = id; if ($('dlg').open) $('dlg').close();
+    $('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+  function fillSel() {
+    const v = $('sel').value;
+    $('sel').innerHTML = `<option value="">${T[L].pick}</option>` + S.map(s => `<option value="${s.id}">${s[L][0]}</option>`).join('');
+    $('sel').value = v;
+  }
+  function ap() {
+    const t = T[L];
+    root.lang = L; root.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.svt + ' | ' + t.brand;
+    document.querySelectorAll('[data-i]').forEach(e => {
+      e.textContent = t[e.dataset.i];
+      if (e.dataset.i === 'scroll') e.innerHTML = t.scroll.replace('\n', '<br>');
+    });
+    $('lg').textContent = t.lg; $('mr').textContent = t.req; $('cl').textContent = t.cl;
+    $('wa').href = 'https://wa.me/' + CFG.whatsapp;
+    $('mail').href = 'mailto:' + CFG.email; $('mail').textContent = CFG.email;
+    $('soc').innerHTML = Object.entries(CFG.social).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k}</a>`).join('');
+    $('yr').textContent = new Date().getFullYear();
+    fillSel(); rq(); rs();
+  }
+  $('gr').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.d) openD(b.dataset.d);
+    if (b.dataset.r) request(b.dataset.r);
+  });
+  $('mr').onclick = () => request($('mr').dataset.r);
+  $('cl').onclick = () => $('dlg').close();
+  $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+  $('dlg').addEventListener('close', () => { if (!$('dlg').open) $('mv').innerHTML = ''; });
+  $('lg').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('l', L); } catch (e) {} $('fm').textContent = ''; ap(); };
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target)), m = $('fm');
+    try {
+      if (CFG.endpoint) {
+        const r = await fetch(CFG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw 0;
+      }
+    } catch (x) { m.textContent = T[L].err; m.className = 'ms er'; return; }
+    m.textContent = T[L].ok; m.className = 'ms'; e.target.reset();
+  };
+  ap();
+})();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.getElementById("koifx");
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const hemi = new THREE.HemisphereLight(0xc6b2ff, 0x2a1c80, 0.7);
+const key = new THREE.DirectionalLight(0xffc8f0, 1.6); key.position.set(3, 5, 6);
+const rim = new THREE.DirectionalLight(0x8c7bff, 2.8); rim.position.set(-5, -1, -4);
+scene.add(hemi, key, rim);
+
+const camera = new THREE.PerspectiveCamera(30, innerWidth / (innerHeight || 1), 0.1, 100);
+camera.position.set(0, 0, 10);
+
+const rig = new THREE.Group(), body = new THREE.Group();
+rig.add(body); scene.add(rig);
+
+const swimUniforms = { uTime: { value: 0 }, uFreq: { value: 5.2 }, uSpeed: { value: 6.5 }, uAmp: { value: 0.075 } };
+const desktopPoses = [
+  { name: "home", x: 0.02, y: 0.16, s: 0.72, yaw: 0.18, pitch: -0.92, roll: 0.05 },
+  { name: "quiz", x: -0.66, y: -0.5, s: 0.44, yaw: 0.5, pitch: 0.2, roll: -0.1 },
+  { name: "services", x: 0.52, y: -0.45, s: 0.48, yaw: -0.35, pitch: 0.32, roll: 0.1 },
+  { name: "end", x: -0.7, y: 0.56, s: 0.48, yaw: 0.3, pitch: -0.14, roll: 0.05 }
+];
+const phoneOverrides = {
+  home: { x: 0.12, y: 0.38, s: 0.46 },
+  quiz: { x: 0.42, y: -0.72, s: 0.3 },
+  services: { x: -0.35, y: -0.74, s: 0.3 },
+  end: { x: 0.3, y: -0.74, s: 0.32 }
+};
+
+let stops = [];
+const absTop = el => el.getBoundingClientRect().top + scrollY;
+function computeStops() {
+  const h = innerHeight || 900;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - h);
+  const ys = [
+    0,
+    absTop(document.getElementById("quiz-sec")) + 0.1 * h,
+    absTop(document.getElementById("services")) + 0.25 * h,
+    Math.min(absTop(document.getElementById("end")), maxScroll)
+  ];
+  const isPhone = innerWidth <= 820;
+  stops = desktopPoses.map((p, i) => ({ yPos: ys[i], ...(isPhone ? { ...p, ...phoneOverrides[p.name] } : p) }));
+}
+computeStops();
+
+const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function targetPose(sy) {
+  if (!stops.length) return desktopPoses[0];
+  if (sy <= stops[0].yPos) return stops[0];
+  const last = stops[stops.length - 1];
+  if (sy >= last.yPos) return last;
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i], b = stops[i + 1];
+    if (sy >= a.yPos && sy <= b.yPos) {
+      const t = easeInOutCubic((sy - a.yPos) / (b.yPos - a.yPos || 1));
+      const lerp = (u, v) => u + (v - u) * t;
+      return { x: lerp(a.x, b.x), y: lerp(a.y, b.y), s: lerp(a.s, b.s), yaw: lerp(a.yaw, b.yaw), pitch: lerp(a.pitch, b.pitch), roll: lerp(a.roll, b.roll) };
+    }
+  }
+  return last;
+}
+
+const cur = { ...targetPose(scrollY) };
+let camYaw = 0, camPitch = 0, lastScrollY = scrollY, vel = 0, elapsed = 0, loaded = false;
+
+function renderKoi(dt) {
+  if (!loaded) return;
+  const fh = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * 10;
+  const fw = fh * camera.aspect;
+  const tgt = targetPose(scrollY);
+  const k = reduced ? 1 : 1 - Math.exp(-3.2 * dt);
+  for (const keyName of ["x", "y", "s", "yaw", "pitch", "roll"]) cur[keyName] += (tgt[keyName] - cur[keyName]) * k;
+
+  const bob = reduced ? 0 : Math.sin(0.9 * elapsed) * 0.018;
+  rig.position.set(cur.x * fw * 0.5, (cur.y + bob) * fh * 0.5, 0);
+  rig.rotation.order = "XYZ";
+  rig.rotation.set(
+    cur.roll + (reduced ? 0 : Math.sin(0.7 * elapsed) * 0.04),
+    cur.yaw + (reduced ? 0 : Math.sin(0.5 * elapsed) * 0.06),
+    cur.pitch
+  );
+  body.scale.setScalar(cur.s * fh);
+
+  const ptr = window.__ptr || { tx: 0, ty: 0 };
+  const kt = reduced ? 1 : 1 - Math.exp(-dt / 0.1);
+  camYaw += (-ptr.tx * 0.01745 - camYaw) * kt;
+  camPitch += (ptr.ty * 0.01745 - camPitch) * kt;
+  camera.rotation.y = camYaw;
+  camera.rotation.x = camPitch;
+  renderer.render(scene, camera);
+}
+
+new GLTFLoader().load("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261104_151843_47d87652-1c40-465c-b0d6-cd94c22a9d3e.glb", (gltf) => {
+  gltf.scene.updateMatrixWorld(true);
+  let mesh = null;
+  gltf.scene.traverse(obj => { if (!mesh && obj.isMesh) mesh = obj; });
+  if (!mesh) return;
+
+  const geom = mesh.geometry.clone();
+  geom.applyMatrix4(mesh.matrixWorld);
+  geom.computeBoundingBox();
+  const size = new THREE.Vector3();
+  geom.boundingBox.getSize(size);
+  if (size.z >= size.x && size.z >= size.y) geom.rotateY(Math.PI / 2);
+  else if (size.y >= size.x && size.y >= size.z) geom.rotateZ(-Math.PI / 2);
+  geom.rotateY(Math.PI);
+  geom.computeBoundingBox();
+  const center = new THREE.Vector3();
+  geom.boundingBox.getCenter(center);
+  geom.translate(-center.x, -center.y, -center.z);
+  geom.boundingBox.getSize(size);
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  geom.scale(1 / maxDim, 1 / maxDim, 1 / maxDim);
+  geom.computeVertexNormals();
+
+  const oldMat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+  const map = oldMat && oldMat.map ? oldMat.map : null;
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: map ? 0xc9b4ff : 0xb8a4ff, map, emissiveMap: map,
+    roughness: 0.18, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.1,
+    iridescence: 0.85, iridescenceIOR: 1.4, iridescenceThicknessRange: [260, 700],
+    emissive: new THREE.Color(0x7a46ff), emissiveIntensity: 0.55,
+    sheen: 0.25, sheenColor: new THREE.Color(0xff9ce6),
+    transparent: true, opacity: 0.95, envMapIntensity: 0.75, side: THREE.DoubleSide
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = swimUniforms.uTime;
+    shader.uniforms.uFreq = swimUniforms.uFreq;
+    shader.uniforms.uSpeed = swimUniforms.uSpeed;
+    shader.uniforms.uAmp = swimUniforms.uAmp;
+    shader.vertexShader =
+      `uniform float uTime; uniform float uFreq; uniform float uSpeed; uniform float uAmp;\n` +
+      shader.vertexShader.replace("#include <begin_vertex>",
+        `#include <begin_vertex>
+        float tail = clamp((0.32 - transformed.x) / 0.82, 0.0, 1.0);
+        transformed.z += sin(transformed.x * uFreq - uTime * uSpeed) * uAmp * (0.15 + 1.6 * tail * tail);
+        transformed.y += cos(transformed.x * uFreq * 0.5 - uTime * uSpeed * 0.5) * uAmp * 0.12 * tail;`
+      );
+  };
+  body.add(new THREE.Mesh(geom, mat));
+  loaded = true;
+  computeStops();
+  renderKoi(0.016);
+});
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / (innerHeight || 1);
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  computeStops();
+  if (reduced) renderKoi(0);
+});
+
+if (reduced) {
+  addEventListener("scroll", () => renderKoi(0), { passive: true });
+} else {
+  let last = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min((now - last) * 0.001, 0.05);
+    last = now; elapsed += dt;
+    const instant = dt > 0 ? (scrollY - lastScrollY) / dt : 0;
+    lastScrollY = scrollY;
+    vel += (instant - vel) * 0.1;
+    const speedUp = Math.min(Math.abs(vel) / 1800, 1.4);
+    swimUniforms.uTime.value += dt * (1 + speedUp);
+    swimUniforms.uAmp.value = 0.07 + 0.03 * speedUp;
+    renderKoi(dt);
+  }
+  requestAnimationFrame(animate);
+}
+</script>
+</body>
+</html>
